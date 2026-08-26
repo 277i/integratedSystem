@@ -1,7 +1,0 @@
-/*主体样式*/
-@import './base.css';
-
-#app {
-  width: 100%;
-  padding: 0;
-}
