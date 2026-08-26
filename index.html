@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>单页面模板</title>
+    <style></style>
+  </head>
+  <body>
+    <!--主体内容-->
+    <div class="container">
+      <h2 onclick="toAccessLocalqq()">访问本地qq</h2>
+      <h2 onclick="toAccessLocalWeiChat()">访问本地WeiChat</h2>
+      <h2 onclick="toAccessLocalWeiChat2()">访问本地WeiChat2</h2>
+    </div>
+
+    <script>
+      // 可在这里写页面JS逻辑
+      console.log("页面加载完成");
+      function toAccessLocalqq() {
+        console.log("访问本地qq");
+        window.location.href = "qq://";
+      }
+      function toAccessLocalWeiChat() {
+        window.location.href = "wechat://";
+      }
+      function toAccessLocalWeiChat2() {
+        window.location.href = "Weixin2://";
+      }
+    </script>
+  </body>
+</html>
