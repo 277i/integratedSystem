@@ -1,5 +1,5 @@
 {
-  "loginTitle": "信息化统一管理平台",
+  "loginTitle": "设备监测维护系统",
   "account": "账号",
   "password": "密码",
   "placeholderAccount": "请输入您的用户名",
@@ -306,9 +306,11 @@
   "TriggerReport": "触发上报",
   "SelfCheckReport": "自检上报",
   "RecoveryReport": "召回上报",
-  "tips9": "请选择时间范围!",
-  "tips10": "请勾选数据!",
+  "tips9": "请选择时间范围！",
+  "tips10": "请勾选数据！",
   "tips11": "存在不同波形类型，请核对勾选数据！",
+  "tips12": "导出成功，请查看浏览器下载栏。",
+  "tips13": "导出失败！",
   "Valid": "有效",
   "Invalid": "无效",
   "LowGain": "低增益",
@@ -360,5 +362,6 @@
   "CableFive": "电缆五回",
   "CableSix": "电缆六回",
   "FrontTime": "波头时间",
-  "HalfPeakTime": "半峰值时间"
+  "HalfPeakTime": "半峰值时间",
+  "ExportWaveform": "导出波形"
 }
