@@ -31,7 +31,7 @@ export default defineConfig((command, mode) => {
     server: {
       host: '0.0.0.0',
       // port: 8889,//测试端口
-      port: 8891, //实际使用端口
+      port: 8899, //实际使用端口
       open: true,
       cors: true,
       proxy: {

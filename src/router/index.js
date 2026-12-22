@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import cloneDeep from 'lodash/cloneDeep'
 export const constantRoute = [
   {
     path: '/login',
@@ -12,32 +11,20 @@ export const constantRoute = [
       langTitle: 'logins',
     },
   },
+  {
+    path: '/main',
+    name: 'main',
+    component: () => import('@/views/main/index.vue'),
+    meta: {
+      title: '首页',
+      hidden: false,
+      icon: 'Histogram',
+    },
+  },
 ]
-export const originConstantRoute = cloneDeep(constantRoute)
-export const asnycRoute = []
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: constantRoute,
 })
-// 合并路由并添加到路由实例的方法
-export function addRoutesToConstant(newRoutes) {
-  // 1. 先将constantRoute恢复为初始状态
-  constantRoute.length = 0
-  constantRoute.push(...cloneDeep(originConstantRoute))
-  // 2. 清除之前动态添加的路由
-  const routeNames = router.getRoutes().map((route) => route.name)
-  routeNames.forEach((name) => {
-    if (name && !originConstantRoute.some((r) => r.name === name)) {
-      router.removeRoute(name)
-    }
-  })
-  // 3. 添加新的路由
-  newRoutes.forEach((route) => {
-    const isRouteExist = router.hasRoute(route.name)
-    if (!isRouteExist) {
-      constantRoute.push(route)
-      router.addRoute(route)
-    }
-  })
-}
 export default router

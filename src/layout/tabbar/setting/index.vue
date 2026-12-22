@@ -73,7 +73,7 @@ const fullScreen = () => {
 }
 //退出登录点击回调
 const logout = async () => {
-  sessionCache.remove('token')
+  // sessionCache.remove('token')
   sessionCache.remove('userInfo')
   sessionCache.remove('lastPoll')
   userStore.resetMenuState()

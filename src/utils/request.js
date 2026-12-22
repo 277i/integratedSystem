@@ -20,11 +20,11 @@ service.interceptors.request.use(
   (config) => {
     // 是否需要设置 token
     const isToken = (config.headers || {}).isToken === false
-    if (!sessionCache.get('token')) {
+    if (!JSON.parse(sessionCache.get('userInfo') || '{}')?.token) {
       router.replace('/login')
     }
-    if (sessionCache.get('token') && !isToken) {
-      config.headers['token'] = sessionCache.get('token') // 让每个请求携带自定义token 请根据实际情况自行修改
+    if (JSON.parse(sessionCache.get('userInfo') || '{}')?.token && !isToken) {
+      config.headers['token'] = JSON.parse(sessionCache.get('userInfo') || '{}')?.token || '' // 让每个请求携带自定义token 请根据实际情况自行修改
     }
     // get请求映射params参数
     if (config.method === 'get' && config.params) {
@@ -35,7 +35,8 @@ service.interceptors.request.use(
     }
     // post请求映射params参数
     if (config.method === 'post' && config.needtoken) {
-      let url = config.url + '?token=' + sessionCache.get('token')
+      let url =
+        config.url + '?token=' + JSON.parse(sessionCache.get('userInfo') || '{}')?.token || ''
       config.url = url
     }
 
@@ -67,7 +68,7 @@ service.interceptors.response.use(
         //避免登录页重复提示
         return
       }
-      const cxToken = sessionCache.get('token') //获取当前存储的token
+      const cxToken = JSON.parse(sessionCache.get('userInfo') || '{}')?.token || '' //获取当前存储的token
       const userStore = useUserStore()
       const isRelogin = JSON.parse(JSON.stringify(userStore.isRelogin)) //变量控制如果有多个接口报错要返回登录页，只执行一次
       const config = res.config
@@ -84,7 +85,7 @@ service.interceptors.response.use(
           if (!isRelogin) {
             userStore.changeIsRelogin(true)
             sessionCache.remove('userInfo')
-            sessionCache.remove('token')
+            // sessionCache.remove('token')
             router.push({ path: '/login' })
           }
         }
@@ -103,7 +104,7 @@ service.interceptors.response.use(
           if (!isRelogin) {
             userStore.changeIsRelogin(true)
             sessionCache.remove('userInfo')
-            sessionCache.remove('token')
+            // sessionCache.remove('token')
             router.push({ path: '/login' })
           }
         }

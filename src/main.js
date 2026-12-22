@@ -11,6 +11,8 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import './permission'
+//字体
+import '../src/assets/css/nowFontFamily.css'
 import i18n from './lang'
 const app = createApp(App)
 //注册element所有图标

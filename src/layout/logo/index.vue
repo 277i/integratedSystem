@@ -1,6 +1,6 @@
 <template>
   <div class="logo" v-if="setting.logoHidden">
-    <img src="/public/logo.svg" alt="" />
+    <!-- <img src="/public/logo.svg" alt="" /> -->
     <h1>{{ t('loginTitle') }}</h1>
   </div>
 </template>

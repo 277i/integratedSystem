@@ -1,0 +1,9 @@
+@font-face {
+  font-family: 'nowFontFamily';
+  src: url('./nowFontFamily.TTF');
+}
+
+@font-face {
+  font-family: 'nowFontFamily2';
+  src: url('./test.TTF');
+}
